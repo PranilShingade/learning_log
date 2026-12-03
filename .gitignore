@@ -2,16 +2,37 @@
 ll_env/
 venv/
 .venv/
+env/
 
 # Python cache
 __pycache__/
 *.py[cod]
+*$py.class
 
 # Django database
 db.sqlite3
+db.sqlite3-journal
 
-# Environment variables
+# Django logs, uploaded media and collected static files
+*.log
+media/
+staticfiles/
+
+# Environment variables / secrets
 .env
+.env.*
+!.env.example
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
 
 # IDE settings
 .vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
