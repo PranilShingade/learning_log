@@ -1,9 +1,15 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
-from django.http import Http404, request
+from django.http import Http404
 
 from .models import Topic, Entry
 from .forms import TopicForm, EntryForm
+
+def check_topic_owner(topic, user):
+    """Raise a 404 if the topic doesn't belong to the given user."""
+    if topic.owner != user:
+        raise Http404
+
 
 # Create your views here.
 def index(request):
@@ -22,8 +28,7 @@ def topic(request, topic_id):
     """Show a single topic and all its entries."""
     topic = get_object_or_404(Topic, id=topic_id)
     # Make sure the topic belongs to the current user.
-    if topic.owner != request.user:
-        raise Http404
+    check_topic_owner(topic, request.user)
     
     entries = topic.entry_set.order_by('-date_added')
     context = {'topic': topic, 'entries': entries}
@@ -54,6 +59,7 @@ def new_topic(request):
 def new_entry(request, topic_id):
     """Add a new entry for a particular topic."""
     topic = get_object_or_404(Topic, id=topic_id)
+    check_topic_owner(topic, request.user)
     
     if request.method != 'POST':
         # No data submitted; create a blank form.
@@ -78,9 +84,7 @@ def edit_entry(request, entry_id):
     """Edit an existing entry."""
     entry = get_object_or_404(Entry, id=entry_id)
     topic = entry.topic
-
-    if topic.owner != request.user:
-        raise Http404
+    check_topic_owner(topic, request.user)
     
     if request.method != 'POST':
         # Initial request; pre-fill form with the current entry.
