@@ -1,157 +1,121 @@
-
 <!DOCTYPE html>
-<html lang="en">
-
+{% load static %}
+{% load django_bootstrap5 %}
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Learning Log{% endblock title %}</title>
 
-    <title>
-        {% block title %}Learning Log{% endblock title %}
-    </title>
+    <!-- Apply the saved (or system) theme before the page paints, to avoid a flash. -->
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('ll-theme'); } catch (e) {}
+            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-bs-theme', saved || (prefersDark ? 'dark' : 'light'));
+        })();
+    </script>
 
-    {% load django_bootstrap5 %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     {% bootstrap_css %}
+    <link rel="stylesheet" href="{% static 'learning_logs/css/style.css' %}">
     {% bootstrap_javascript %}
-
 </head>
 
-<body class="bg-light">
-
+<body>
     <!-- Navigation bar -->
-    <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom shadow-sm sticky-top">
+    <nav class="navbar navbar-expand-md ll-navbar sticky-top">
         <div class="container">
 
-            <!-- Brand -->
-            <a
-                class="navbar-brand fw-bold fs-4"
-                href="{% url 'learning_logs:index' %}"
-            >
-                <span class="text-primary">Learning</span> Log
+            <a class="navbar-brand ll-brand" href="{% url 'learning_logs:index' %}">
+                <span class="ll-logo">✎</span>
+                Learning Log
             </a>
 
-            <!-- Mobile navigation toggle -->
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarCollapse"
-                aria-controls="navbarCollapse"
-                aria-expanded="false"
-                aria-label="Toggle navigation"
-            >
+            <button class="navbar-toggler border-0" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+                    aria-controls="navbarCollapse" aria-expanded="false"
+                    aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <!-- Navigation content -->
             <div class="collapse navbar-collapse" id="navbarCollapse">
 
                 <!-- Main navigation links -->
-                <ul class="navbar-nav me-auto my-2 my-md-0">
-
-                    <li class="nav-item">
-                        <a
-                            class="nav-link fw-medium"
-                            href="{% url 'learning_logs:index' %}"
-                        >
-                            Home
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a
-                            class="nav-link fw-medium"
-                            href="{% url 'learning_logs:topics' %}"
-                        >
-                            Topics
-                        </a>
-                    </li>
-
+                <ul class="navbar-nav me-auto mb-2 mb-md-0 ms-md-3 gap-1">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'topics' %}active{% endif %}"
+                               href="{% url 'learning_logs:topics' %}">Topics</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'new_topic' %}active{% endif %}"
+                               href="{% url 'learning_logs:new_topic' %}">New topic</a>
+                        </li>
+                    {% endif %}
                 </ul>
 
-                <!-- Account navigation -->
-                <div class="d-flex flex-column flex-md-row align-items-md-center gap-2">
-
+                <!-- Account links and theme toggle -->
+                <div class="d-flex align-items-center gap-2 flex-wrap">
                     {% if user.is_authenticated %}
-
-                        <span class="navbar-text text-dark me-md-2">
-                            Hello, <strong>{{ user.username }}</strong>
+                        <span class="ll-user d-flex align-items-center gap-2 me-1">
+                            <span class="ll-avatar">{{ user.username|first|upper }}</span>
+                            {{ user.username }}
                         </span>
-
-                        <!-- Logout form -->
-                        <form
-                            action="{% url 'accounts:logout' %}"
-                            method="post"
-                        >
+                        <form action="{% url 'accounts:logout' %}" method="post" class="m-0">
                             {% csrf_token %}
-
-                            <button
-                                type="submit"
-                                name="submit"
-                                class="btn btn-outline-secondary btn-sm"
-                            >
-                                Log out
-                            </button>
+                            <button name="submit" class="btn btn-ghost btn-sm">Log out</button>
                         </form>
-
                     {% else %}
-
-                        <a
-                            class="btn btn-outline-primary btn-sm"
-                            href="{% url 'accounts:login' %}"
-                        >
-                            Log in
-                        </a>
-
-                        <a
-                            class="btn btn-primary btn-sm"
-                            href="{% url 'accounts:register' %}"
-                        >
-                            Get Started
-                        </a>
-
+                        <a class="btn btn-ghost btn-sm" href="{% url 'accounts:login' %}">Log in</a>
+                        <a class="btn btn-primary btn-sm" href="{% url 'accounts:register' %}">Register</a>
                     {% endif %}
 
+                    <button type="button" class="ll-theme-toggle ms-1" id="themeToggle"
+                            aria-label="Toggle dark mode" title="Toggle dark mode">
+                        <!-- Moon: shown in light mode -->
+                        <svg class="ll-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        <!-- Sun: shown in dark mode -->
+                        <svg class="ll-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                        </svg>
+                    </button>
                 </div>
 
             </div>
         </div>
     </nav>
 
-
     <!-- Main page content -->
-    <main class="container py-4 py-md-5">
+    <main class="container">
+        {% block page_header %}{% endblock page_header %}
 
-        <!-- Page header -->
-        {% block page_header %}
-        {% endblock page_header %}
-
-        <!-- Page content -->
-        {% block content %}
-        {% endblock content %}
-
+        {% block content %}{% endblock content %}
     </main>
 
-
-    <!-- Footer -->
-    <footer class="border-top bg-white mt-5">
-        <div class="container py-4">
-
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-
-                <p class="text-muted small mb-0">
-                    &copy; {% now "Y" %} Learning Log. All rights reserved.
-                </p>
-
-                <p class="text-muted small mb-0">
-                    Learn something new. Every day.
-                </p>
-
-            </div>
-
+    <footer class="ll-footer">
+        <div class="container d-flex justify-content-between flex-wrap gap-2">
+            <span>Learning Log</span>
+            <span>Keep learning, one entry at a time.</span>
         </div>
     </footer>
 
+    <script>
+        document.getElementById('themeToggle').addEventListener('click', function () {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-bs-theme', next);
+            try { localStorage.setItem('ll-theme', next); } catch (e) {}
+        });
+    </script>
 </body>
 </html>

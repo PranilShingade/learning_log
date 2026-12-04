@@ -1,129 +1,50 @@
-
 {% extends "learning_logs/base.html" %}
 
-{% block page_header %}
+{% block content %}
+<section class="ll-hero mt-4">
+    <span class="ll-eyebrow">Your personal knowledge journal</span>
+    <h1 class="mt-3 mb-3">
+        Track what you learn,<br>
+        <span class="ll-gradient-text">one entry at a time.</span>
+    </h1>
+    <p class="lead mb-4">
+        Make your own Learning Log and keep a list of the topics you're
+        learning about. Whenever you learn something new, write an entry
+        summarizing it, so you can always look back at how far you've come.
+    </p>
 
-    <!-- Hero section -->
-    <div class="p-4 p-md-5 mb-4 bg-light border rounded-4 shadow-sm">
-        <div class="container-fluid py-3 py-md-4">
+    <div class="d-flex gap-2 flex-wrap">
+        {% if user.is_authenticated %}
+            <a class="btn btn-primary btn-lg px-4" href="{% url 'learning_logs:topics' %}">Go to my topics &rarr;</a>
+            <a class="btn btn-ghost btn-lg px-4" href="{% url 'learning_logs:new_topic' %}">New topic</a>
+        {% else %}
+            <a class="btn btn-primary btn-lg px-4" href="{% url 'accounts:register' %}">Get started &rarr;</a>
+            <a class="btn btn-ghost btn-lg px-4" href="{% url 'accounts:login' %}">Log in</a>
+        {% endif %}
+    </div>
+</section>
 
-            <div class="row align-items-center">
-                <div class="col-lg-9">
-
-                    <span class="badge bg-primary bg-opacity-10 text-primary mb-3 px-3 py-2">
-                        Your Personal Learning Space
-                    </span>
-
-                    <h1 class="display-4 fw-bold mb-3">
-                        Track your learning.
-                        <span class="text-primary">Grow every day.</span>
-                    </h1>
-
-                    <p class="lead text-secondary mb-4">
-                        Organise your learning journey, explore new topics,
-                        and document your knowledge in one place.
-                        Turn everything you learn into lasting progress.
-                    </p>
-
-                    {% if user.is_authenticated %}
-
-                        <a
-                            href="{% url 'learning_logs:topics' %}"
-                            class="btn btn-primary btn-lg me-2 mb-2"
-                        >
-                            Explore My Topics &raquo;
-                        </a>
-
-                    {% else %}
-
-                        <a
-                            href="{% url 'accounts:register' %}"
-                            class="btn btn-primary btn-lg me-2 mb-2"
-                        >
-                            Get Started &raquo;
-                        </a>
-
-                        <a
-                            href="{% url 'accounts:login' %}"
-                            class="btn btn-outline-secondary btn-lg mb-2"
-                        >
-                            Log In
-                        </a>
-
-                    {% endif %}
-
-                </div>
-            </div>
-
+<section class="row g-3 mt-3">
+    <div class="col-md-4">
+        <div class="ll-card ll-feature">
+            <div class="ll-feature-icon">📚</div>
+            <h2 class="h6 fw-semibold">Organise by topic</h2>
+            <p class="ll-meta mb-0">Group everything you learn under clear, simple topics.</p>
         </div>
     </div>
-
-    <!-- Feature overview -->
-    <div class="row g-3 mb-4">
-
-        <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body p-4">
-
-                    <div class="fs-2 text-primary mb-3">
-                        &#128218;
-                    </div>
-
-                    <h5 class="card-title">
-                        Organise Your Topics
-                    </h5>
-
-                    <p class="card-text text-muted mb-0">
-                        Create topics for everything you're learning
-                        and keep your knowledge organised.
-                    </p>
-
-                </div>
-            </div>
+    <div class="col-md-4">
+        <div class="ll-card ll-feature">
+            <div class="ll-feature-icon">✍️</div>
+            <h2 class="h6 fw-semibold">Write entries</h2>
+            <p class="ll-meta mb-0">Capture insights in your own words while they're fresh.</p>
         </div>
-
-        <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body p-4">
-
-                    <div class="fs-2 text-primary mb-3">
-                        &#128221;
-                    </div>
-
-                    <h5 class="card-title">
-                        Record Your Learning
-                    </h5>
-
-                    <p class="card-text text-muted mb-0">
-                        Write notes, capture important ideas,
-                        and document what you learn.
-                    </p>
-
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body p-4">
-
-                    <div class="fs-2 text-primary mb-3">
-                        &#127793;
-                    </div>
-
-                    <h5 class="card-title">
-                        Build Knowledge
-                    </h5>
-
-                    <p class="card-text text-muted mb-0">
-                        Revisit your entries, reflect on your progress,
-                        and develop a habit of continuous learning.
-                    </p>
-
-                </div>
-            </div>
-        </div>
-
     </div>
-
-{% endblock page_header %}
+    <div class="col-md-4">
+        <div class="ll-card ll-feature">
+            <div class="ll-feature-icon">🔒</div>
+            <h2 class="h6 fw-semibold">Private to you</h2>
+            <p class="ll-meta mb-0">Your topics and entries are visible only to your account.</p>
+        </div>
+    </div>
+</section>
+{% endblock content %}

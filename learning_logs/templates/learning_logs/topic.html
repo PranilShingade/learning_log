@@ -1,125 +1,43 @@
+{% extends "learning_logs/base.html" %}
 
-{% extends 'learning_logs/base.html' %}
+{% block title %}{{ topic.text }} · Learning Log{% endblock title %}
 
 {% block page_header %}
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-        <div>
-            <h1 class="h2 mb-1">{{ topic.text }}</h1>
-            <p class="text-muted mb-0">
-                Review your notes and track what you've learned.
-            </p>
-        </div>
-
-        <a
-            href="{% url 'learning_logs:new_entry' topic.id %}"
-            class="btn btn-primary"
-        >
-            + Add New Entry
-        </a>
+<div class="ll-page-header d-flex justify-content-between align-items-end flex-wrap gap-3">
+    <div>
+        <a class="ll-meta" href="{% url 'learning_logs:topics' %}">&larr; All topics</a>
+        <h1 class="mt-2">{{ topic.text }}</h1>
+        <p class="text-muted mb-0">
+            {{ entries|length }} entr{{ entries|length|pluralize:"y,ies" }}
+            · Started {{ topic.date_added|date:'M d, Y' }}
+        </p>
     </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-ghost-danger" href="{% url 'learning_logs:delete_topic' topic.id %}">Delete topic</a>
+        <a class="btn btn-primary" href="{% url 'learning_logs:new_entry' topic.id %}">+ Add entry</a>
+    </div>
+</div>
 {% endblock page_header %}
 
-
 {% block content %}
-
-    <!-- Breadcrumb navigation -->
-    <nav aria-label="breadcrumb" class="mb-4">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item">
-                <a href="{% url 'learning_logs:topics' %}">
-                    Topics
-                </a>
-            </li>
-            <li class="breadcrumb-item active" aria-current="page">
-                {{ topic.text }}
-            </li>
-        </ol>
-    </nav>
-
-    {% if entries %}
-
-        <!-- Entries overview -->
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="mb-0">Your Learning Entries</h5>
-
-            <span class="badge bg-primary rounded-pill">
-                {{ entries|length }} Entries
-            </span>
-        </div>
-
-        <!-- Learning entries -->
-        <div class="d-flex flex-column gap-3">
-
-            {% for entry in entries %}
-
-                <div class="card border-0 shadow-sm">
-
-                    <!-- Entry header -->
-                    <div class="card-header bg-light border-0 py-3">
-                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
-
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="text-muted">
-                                    <i class="bi bi-calendar3"></i>
-                                </span>
-
-                                <span class="fw-medium">
-                                    {{ entry.date_added|date:'M d, Y' }}
-                                </span>
-
-                                <span class="text-muted small">
-                                    {{ entry.date_added|date:'H:i' }}
-                                </span>
-                            </div>
-
-                            <a
-                                href="{% url 'learning_logs:edit_entry' entry.id %}"
-                                class="btn btn-outline-secondary btn-sm"
-                            >
-                                Edit Entry
-                            </a>
-
-                        </div>
-                    </div>
-
-                    <!-- Entry content -->
-                    <div class="card-body p-4">
-                        {{ entry.text|linebreaks }}
-                    </div>
-
+<div style="max-width: 48rem;">
+    {% for entry in entries %}
+        <article class="ll-card ll-entry">
+            <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="ll-meta">{{ entry.date_added|date:'M d, Y · H:i' }}</span>
+                <div class="d-flex gap-2">
+                    <a class="btn btn-ghost btn-sm" href="{% url 'learning_logs:edit_entry' entry.id %}">Edit</a>
+                    <a class="btn btn-ghost-danger btn-sm" href="{% url 'learning_logs:delete_entry' entry.id %}">Delete</a>
                 </div>
-
-            {% endfor %}
-
-        </div>
-
-    {% else %}
-
-        <!-- Empty state -->
-        <div class="card border-0 shadow-sm text-center py-5">
-            <div class="card-body">
-
-                <div class="display-4 text-muted mb-3">
-                    &#128221;
-                </div>
-
-                <h4 class="mb-2">No Entries Yet</h4>
-
-                <p class="text-muted mb-4">
-                    You haven't added any learning entries for this topic.
-                    Start documenting your progress and capture what you learn.
-                </p>
-
-                <a
-                    href="{% url 'learning_logs:new_entry' topic.id %}"
-                    class="btn btn-primary"
-                >
-                    Create Your First Entry
-                </a>
-
             </div>
+            <div class="ll-entry-body">{{ entry.text|linebreaks }}</div>
+        </article>
+    {% empty %}
+        <div class="ll-empty">
+            <div class="ll-empty-icon">📝</div>
+            <p class="mb-3">There are no entries for this topic yet.</p>
+            <a class="btn btn-primary" href="{% url 'learning_logs:new_entry' topic.id %}">Write the first entry</a>
         </div>
-
-    {% endif %}
-
+    {% endfor %}
+</div>
 {% endblock content %}

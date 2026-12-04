@@ -1,0 +1,24 @@
+{% extends "learning_logs/base.html" %}
+
+{% block title %}Delete {{ topic.text }} · Learning Log{% endblock title %}
+
+{% block content %}
+<div class="ll-card ll-confirm-card">
+    <div class="ll-confirm-icon">🗑️</div>
+    <h1 class="h4 fw-bold mb-2">Delete this topic?</h1>
+    <p class="text-muted mb-0">
+        <strong class="text-body">{{ topic.text }}</strong>
+        {% if entry_count %}
+            and its {{ entry_count }} entr{{ entry_count|pluralize:"y,ies" }}
+        {% endif %}
+        will be permanently deleted. This can't be undone.
+    </p>
+
+    <form action="{% url 'learning_logs:delete_topic' topic.id %}" method="post"
+          class="d-flex gap-2 justify-content-center mt-4">
+        {% csrf_token %}
+        <a class="btn btn-ghost" href="{% url 'learning_logs:topic' topic.id %}">Cancel</a>
+        <button name="submit" class="btn btn-danger">Yes, delete topic</button>
+    </form>
+</div>
+{% endblock content %}

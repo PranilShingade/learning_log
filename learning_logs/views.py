@@ -101,3 +101,32 @@ def edit_entry(request, entry_id):
     context = {'entry': entry, 'topic': topic, 'form': form}
     
     return render(request, 'learning_logs/edit_entry.html', context)
+
+
+@login_required
+def delete_topic(request, topic_id):
+    """Ask for confirmation, then delete a topic and all its entries."""
+    topic = get_object_or_404(Topic, id=topic_id)
+    check_topic_owner(topic, request.user)
+
+    if request.method == 'POST':
+        topic.delete()
+        return redirect('learning_logs:topics')
+
+    context = {'topic': topic, 'entry_count': topic.entry_set.count()}
+    return render(request, 'learning_logs/delete_topic.html', context)
+
+
+@login_required
+def delete_entry(request, entry_id):
+    """Ask for confirmation, then delete a single entry."""
+    entry = get_object_or_404(Entry, id=entry_id)
+    topic = entry.topic
+    check_topic_owner(topic, request.user)
+
+    if request.method == 'POST':
+        entry.delete()
+        return redirect('learning_logs:topic', topic_id=topic.id)
+
+    context = {'entry': entry, 'topic': topic}
+    return render(request, 'learning_logs/delete_entry.html', context)

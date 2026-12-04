@@ -1,80 +1,25 @@
-
 {% extends "learning_logs/base.html" %}
 {% load django_bootstrap5 %}
 
+{% block title %}Edit entry · {{ topic.text }}{% endblock title %}
+
 {% block page_header %}
-    <div>
-        <h1 class="h2 mb-1">Edit Learning Entry</h1>
-        <p class="text-muted mb-0">
-            Update your notes and keep your learning records accurate.
-        </p>
-    </div>
+<div class="ll-page-header">
+    <a class="ll-meta" href="{% url 'learning_logs:topic' topic.id %}">&larr; {{ topic.text }}</a>
+    <h1 class="mt-2">Edit entry</h1>
+    <p class="text-muted mb-0">Written {{ entry.date_added|date:'M d, Y · H:i' }}</p>
+</div>
 {% endblock page_header %}
 
-
 {% block content %}
-
-    <!-- Breadcrumb navigation -->
-    <nav aria-label="breadcrumb" class="mb-4">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item">
-                <a href="{% url 'learning_logs:topics' %}">
-                    Topics
-                </a>
-            </li>
-
-            <li class="breadcrumb-item">
-                <a href="{% url 'learning_logs:topic' topic.id %}">
-                    {{ topic.text }}
-                </a>
-            </li>
-
-            <li class="breadcrumb-item active" aria-current="page">
-                Edit Entry
-            </li>
-        </ol>
-    </nav>
-
-    <!-- Edit entry form card -->
-    <div class="card border-0 shadow-sm">
-
-        <div class="card-header bg-light py-3">
-            <h5 class="mb-0">Update Your Entry</h5>
+<div class="ll-card ll-form-card">
+    <form action="{% url 'learning_logs:edit_entry' entry.id %}" method="post">
+        {% csrf_token %}
+        {% bootstrap_form form show_label=False %}
+        <div class="d-flex gap-2">
+            <button name="submit" class="btn btn-primary">Save changes</button>
+            <a class="btn btn-ghost" href="{% url 'learning_logs:topic' topic.id %}">Cancel</a>
         </div>
-
-        <div class="card-body p-4">
-
-            <form
-                action="{% url 'learning_logs:edit_entry' entry.id %}"
-                method="post"
-            >
-                {% csrf_token %}
-
-                {% bootstrap_form form %}
-
-                <!-- Form actions -->
-                <div class="d-flex flex-wrap gap-2 mt-4">
-
-                    <button
-                        type="submit"
-                        name="submit"
-                        class="btn btn-primary"
-                    >
-                        Save Changes
-                    </button>
-
-                    <a
-                        href="{% url 'learning_logs:topic' topic.id %}"
-                        class="btn btn-outline-secondary"
-                    >
-                        Cancel
-                    </a>
-
-                </div>
-
-            </form>
-
-        </div>
-    </div>
-
+    </form>
+</div>
 {% endblock content %}

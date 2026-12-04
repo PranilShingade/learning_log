@@ -1,0 +1,23 @@
+{% extends "learning_logs/base.html" %}
+
+{% block title %}Delete entry · {{ topic.text }}{% endblock title %}
+
+{% block content %}
+<div class="ll-card ll-confirm-card">
+    <div class="ll-confirm-icon">🗑️</div>
+    <h1 class="h4 fw-bold mb-2">Delete this entry?</h1>
+    <p class="text-muted mb-0">
+        This entry from <strong class="text-body">{{ topic.text }}</strong>,
+        written {{ entry.date_added|date:'M d, Y' }}, will be permanently deleted.
+    </p>
+
+    <div class="ll-confirm-quote">{{ entry.text|truncatewords:40 }}</div>
+
+    <form action="{% url 'learning_logs:delete_entry' entry.id %}" method="post"
+          class="d-flex gap-2 justify-content-center mt-4">
+        {% csrf_token %}
+        <a class="btn btn-ghost" href="{% url 'learning_logs:topic' topic.id %}">Cancel</a>
+        <button name="submit" class="btn btn-danger">Yes, delete entry</button>
+    </form>
+</div>
+{% endblock content %}
