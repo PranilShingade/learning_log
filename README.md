@@ -25,40 +25,40 @@ Each user has their own private log, and the interface comes with a clean, moder
 
 ### Home page
 
-| Light | Dark |
-|:---:|:---:|
+|                      Light                      |                     Dark                      |
+| :---------------------------------------------: | :-------------------------------------------: |
 | ![Home, light](docs/screenshots/home-light.png) | ![Home, dark](docs/screenshots/home-dark.png) |
 
 ### Your topics
 
-| Light | Dark |
-|:---:|:---:|
+|                        Light                        |                       Dark                        |
+| :-------------------------------------------------: | :-----------------------------------------------: |
 | ![Topics, light](docs/screenshots/topics-light.png) | ![Topics, dark](docs/screenshots/topics-dark.png) |
 
 ### A topic and its entries
 
-| Light | Dark |
-|:---:|:---:|
+|                       Light                       |                      Dark                       |
+| :-----------------------------------------------: | :---------------------------------------------: |
 | ![Topic, light](docs/screenshots/topic-light.png) | ![Topic, dark](docs/screenshots/topic-dark.png) |
 
 ### Writing a new entry
 
-| Light | Dark |
-|:---:|:---:|
+|                           Light                           |                          Dark                           |
+| :-------------------------------------------------------: | :-----------------------------------------------------: |
 | ![New entry, light](docs/screenshots/new-entry-light.png) | ![New entry, dark](docs/screenshots/new-entry-dark.png) |
 
 ### Deleting safely
 
 Nothing is deleted with a single click — you always see what will be removed and can cancel.
 
-| Delete an entry | Delete a topic |
-|:---:|:---:|
+|                        Delete an entry                        |                         Delete a topic                          |
+| :-----------------------------------------------------------: | :-------------------------------------------------------------: |
 | ![Delete entry, dark](docs/screenshots/delete-entry-dark.png) | ![Delete topic, light](docs/screenshots/delete-topic-light.png) |
 
 ### Log in and register
 
-| Log in | Register |
-|:---:|:---:|
+|                      Log in                      |                        Register                         |
+| :----------------------------------------------: | :-----------------------------------------------------: |
 | ![Log in, dark](docs/screenshots/login-dark.png) | ![Register, light](docs/screenshots/register-light.png) |
 
 ### On mobile
@@ -69,12 +69,12 @@ Nothing is deleted with a single click — you always see what will be removed a
 
 ## 🛠️ Tech stack
 
-| Layer | Technology |
-|---|---|
-| Backend | Python 3.11, Django 5.2 |
+| Layer    | Technology                                                                  |
+| -------- | --------------------------------------------------------------------------- |
+| Backend  | Python 3.11, Django 5.2                                                     |
 | Frontend | Django templates, Bootstrap 5.3 (via `django-bootstrap5`), custom CSS theme |
-| Database | SQLite (development) |
-| Auth | `django.contrib.auth` |
+| Database | SQLite (development)                                                        |
+| Auth     | `django.contrib.auth`                                                       |
 
 ---
 
@@ -90,12 +90,14 @@ cd learning_log
 ### 2. Create and activate a virtual environment
 
 **Windows**
+
 ```bash
 python -m venv ll_env
 ll_env\Scripts\activate
 ```
 
 **macOS / Linux**
+
 ```bash
 python3 -m venv ll_env
 source ll_env/bin/activate
@@ -188,19 +190,19 @@ learning_log/
 
 ## 🧭 URL overview
 
-| URL | Page | Login required |
-|---|---|:---:|
-| `/` | Home | |
-| `/accounts/register/` | Create an account | |
-| `/accounts/login/` | Log in | |
-| `/topics/` | All your topics | ✅ |
-| `/topics/<id>/` | One topic and its entries | ✅ |
-| `/new_topic/` | Add a topic | ✅ |
-| `/new_entry/<topic_id>/` | Add an entry to a topic | ✅ |
-| `/edit_entry/<entry_id>/` | Edit an entry | ✅ |
-| `/delete_topic/<topic_id>/` | Confirm and delete a topic (with its entries) | ✅ |
-| `/delete_entry/<entry_id>/` | Confirm and delete an entry | ✅ |
-| `/admin/` | Django admin | Staff only |
+| URL                         | Page                                          | Login required |
+| --------------------------- | --------------------------------------------- | :------------: |
+| `/`                         | Home                                          |                |
+| `/accounts/register/`       | Create an account                             |                |
+| `/accounts/login/`          | Log in                                        |                |
+| `/topics/`                  | All your topics                               |       ✅       |
+| `/topics/<id>/`             | One topic and its entries                     |       ✅       |
+| `/new_topic/`               | Add a topic                                   |       ✅       |
+| `/new_entry/<topic_id>/`    | Add an entry to a topic                       |       ✅       |
+| `/edit_entry/<entry_id>/`   | Edit an entry                                 |       ✅       |
+| `/delete_topic/<topic_id>/` | Confirm and delete a topic (with its entries) |       ✅       |
+| `/delete_entry/<entry_id>/` | Confirm and delete an entry                   |       ✅       |
+| `/admin/`                   | Django admin                                  |   Staff only   |
 
 All topic and entry pages check ownership: visiting another user's topic or entry — including its delete page — returns a 404.
 
@@ -217,4 +219,4 @@ All topic and entry pages check ownership: visiting another user's topic or entr
 
 ## 🙏 Acknowledgements
 
-Based on the *Learning Log* project from **Python Crash Course** by Eric Matthes, extended with a custom theme, dark mode and environment-based settings.
+Based on the _Learning Log_ project from **Python Crash Course** by Eric Matthes, extended with a custom theme, dark mode and environment-based settings.

@@ -1,24 +1,25 @@
 """
-URL configuration for ll_project project.
+Root URL configuration for the Learning Log project.
 
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+Django checks the patterns below from top to bottom for every request and
+hands the request to the first one that matches. Each app keeps its own
+detailed URLs in its own urls.py, which is plugged in here with include().
+
+    /admin/...     -> Django's admin site
+    /accounts/...  -> accounts/urls.py   (register, log in, log out)
+    /...           -> learning_logs/urls.py (home, topics, entries)
+
+Docs: https://docs.djangoproject.com/en/5.2/topics/http/urls/
 """
+
 from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls')),
+
+    # Keep this last: '' matches the start of every URL, so the more
+    # specific prefixes above need to be checked first.
     path('', include('learning_logs.urls')),
 ]
