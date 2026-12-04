@@ -1,8 +1,79 @@
-{% extends "learning_logs/base.html" %} {% block content %}
-<p><a href="{% url 'learning_logs:topic' topic.id %}">{{ topic }}</a></p>
-<p>Add a new entry:</p>
-<form action="{% url 'learning_logs:new_entry' topic.id %}" method="post">
-  {% csrf_token %} {{ form.as_div }}
-  <button name="submit">Add entry</button>
-</form>
+
+{% extends "learning_logs/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block page_header %}
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="h2 mb-1">Add a New Entry</h1>
+            <p class="text-muted mb-0">
+                Record what you've learned about this topic.
+            </p>
+        </div>
+    </div>
+{% endblock page_header %}
+
+{% block content %}
+
+    <!-- Breadcrumb navigation -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{% url 'learning_logs:topics' %}">
+                    Topics
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="{% url 'learning_logs:topic' topic.id %}">
+                    {{ topic.text }}
+                </a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                New Entry
+            </li>
+        </ol>
+    </nav>
+
+    <!-- Entry form card -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-light py-3">
+            <h5 class="mb-0">
+                New entry for: {{ topic.text }}
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form
+                action="{% url 'learning_logs:new_entry' topic.id %}"
+                method="post"
+            >
+                {% csrf_token %}
+
+                {% bootstrap_form form %}
+
+                <!-- Form actions -->
+                <div class="d-flex gap-2 mt-4">
+
+                    <button
+                        type="submit"
+                        name="submit"
+                        class="btn btn-primary"
+                    >
+                        Add Entry
+                    </button>
+
+                    <a
+                        href="{% url 'learning_logs:topic' topic.id %}"
+                        class="btn btn-outline-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+
 {% endblock content %}

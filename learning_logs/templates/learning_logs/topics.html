@@ -1,30 +1,103 @@
+
 {% extends 'learning_logs/base.html' %}
 
 {% block page_header %}
-    <h1>Topics</h1>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <h1 class="h2 mb-1">My Learning Topics</h1>
+            <p class="text-muted mb-0">
+                Organise your learning and keep track of what you're exploring.
+            </p>
+        </div>
+
+        <a
+            href="{% url 'learning_logs:new_topic' %}"
+            class="btn btn-primary"
+        >
+            <span class="me-1">+</span> Create New Topic
+        </a>
+    </div>
 {% endblock page_header %}
 
 
 {% block content %}
-    <ul class="list-group border-bottom pb-2 mb-4">
 
-        {% for topic in topics %}
-            <li class="list-group-item border-0">
-                <a href="{% url 'learning_logs:topic' topic.id %}">
-                    {{ topic.text }}
+    {% if topics %}
+
+        <!-- Topics overview -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Your Topics</h5>
+
+            <span class="badge bg-primary rounded-pill">
+                {{ topics|length }} Topics
+            </span>
+        </div>
+
+        <!-- Topics grid -->
+        <div class="row g-3">
+
+            {% for topic in topics %}
+                <div class="col-12 col-md-6 col-lg-4">
+
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+
+                            <div class="d-flex align-items-start justify-content-between mb-3">
+                                <div class="rounded-3 bg-primary bg-opacity-10 p-3">
+                                    <span class="text-primary fw-bold fs-4">
+                                        {{ forloop.counter }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <h5 class="card-title mb-3">
+                                {{ topic.text }}
+                            </h5>
+
+                            <a
+                                href="{% url 'learning_logs:topic' topic.id %}"
+                                class="btn btn-outline-primary btn-sm"
+                            >
+                                View Topic
+                                <span class="ms-1">&rarr;</span>
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <!-- Empty state -->
+        <div class="card border-0 shadow-sm text-center py-5">
+            <div class="card-body">
+
+                <div class="display-4 text-muted mb-3">
+                    &#128218;
+                </div>
+
+                <h4 class="mb-2">No Topics Yet</h4>
+
+                <p class="text-muted mb-4">
+                    You haven't added any learning topics.
+                    Start by creating your first topic and documenting
+                    what you learn along the way.
+                </p>
+
+                <a
+                    href="{% url 'learning_logs:new_topic' %}"
+                    class="btn btn-primary"
+                >
+                    Create Your First Topic
                 </a>
-            </li>
 
-        {% empty %}
-            <li class="list-group-item border-0">
-                No topics have been added yet.
-            </li>
-        {% endfor %}
+            </div>
+        </div>
 
-    </ul>
-
-    <a href="{% url 'learning_logs:new_topic' %}">
-        Add a new topic
-    </a>
+    {% endif %}
 
 {% endblock content %}

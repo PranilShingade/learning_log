@@ -1,13 +1,80 @@
-{% extends "learning_logs/base.html" %} {% block content %}
-<p>
-  <a href="{% url 'learning_logs:topic' topic.id %}">{{ topic }}</a>
-</p>
 
-<p>Edit entry:</p>
+{% extends "learning_logs/base.html" %}
+{% load django_bootstrap5 %}
 
-<form action="{% url 'learning_logs:edit_entry' entry.id %}" method="post">
-  {% csrf_token %} {{ form.as_div }}
-  <button name="submit">Save changes</button>
-</form>
+{% block page_header %}
+    <div>
+        <h1 class="h2 mb-1">Edit Learning Entry</h1>
+        <p class="text-muted mb-0">
+            Update your notes and keep your learning records accurate.
+        </p>
+    </div>
+{% endblock page_header %}
+
+
+{% block content %}
+
+    <!-- Breadcrumb navigation -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{% url 'learning_logs:topics' %}">
+                    Topics
+                </a>
+            </li>
+
+            <li class="breadcrumb-item">
+                <a href="{% url 'learning_logs:topic' topic.id %}">
+                    {{ topic.text }}
+                </a>
+            </li>
+
+            <li class="breadcrumb-item active" aria-current="page">
+                Edit Entry
+            </li>
+        </ol>
+    </nav>
+
+    <!-- Edit entry form card -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-light py-3">
+            <h5 class="mb-0">Update Your Entry</h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form
+                action="{% url 'learning_logs:edit_entry' entry.id %}"
+                method="post"
+            >
+                {% csrf_token %}
+
+                {% bootstrap_form form %}
+
+                <!-- Form actions -->
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button
+                        type="submit"
+                        name="submit"
+                        class="btn btn-primary"
+                    >
+                        Save Changes
+                    </button>
+
+                    <a
+                        href="{% url 'learning_logs:topic' topic.id %}"
+                        class="btn btn-outline-secondary"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
 
 {% endblock content %}

@@ -1,29 +1,129 @@
+
 {% extends "learning_logs/base.html" %}
 
 {% block page_header %}
-    <div class="p-3 mb-4 bg-light border rounded-3">
-        <div class="container-fluid py-4">
 
-            <h1 class="display-3">
-                Track your learning.
-            </h1>
+    <!-- Hero section -->
+    <div class="p-4 p-md-5 mb-4 bg-light border rounded-4 shadow-sm">
+        <div class="container-fluid py-3 py-md-4">
 
-            <p class="lead">
-                Make your own Learning Log, and keep a list of the
-                topics you're learning about. Whenever you learn
-                something new about a topic, make an entry
-                summarizing what you've learned.
-            </p>
+            <div class="row align-items-center">
+                <div class="col-lg-9">
 
-            {% if not user.is_authenticated %}
-            <a
-                class="btn btn-primary btn-lg mt-1"
-                href="{% url 'accounts:register' %}"
-            >
-                Register &raquo;
-            </a>
-            {% endif %}
+                    <span class="badge bg-primary bg-opacity-10 text-primary mb-3 px-3 py-2">
+                        Your Personal Learning Space
+                    </span>
+
+                    <h1 class="display-4 fw-bold mb-3">
+                        Track your learning.
+                        <span class="text-primary">Grow every day.</span>
+                    </h1>
+
+                    <p class="lead text-secondary mb-4">
+                        Organise your learning journey, explore new topics,
+                        and document your knowledge in one place.
+                        Turn everything you learn into lasting progress.
+                    </p>
+
+                    {% if user.is_authenticated %}
+
+                        <a
+                            href="{% url 'learning_logs:topics' %}"
+                            class="btn btn-primary btn-lg me-2 mb-2"
+                        >
+                            Explore My Topics &raquo;
+                        </a>
+
+                    {% else %}
+
+                        <a
+                            href="{% url 'accounts:register' %}"
+                            class="btn btn-primary btn-lg me-2 mb-2"
+                        >
+                            Get Started &raquo;
+                        </a>
+
+                        <a
+                            href="{% url 'accounts:login' %}"
+                            class="btn btn-outline-secondary btn-lg mb-2"
+                        >
+                            Log In
+                        </a>
+
+                    {% endif %}
+
+                </div>
+            </div>
 
         </div>
     </div>
+
+    <!-- Feature overview -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+
+                    <div class="fs-2 text-primary mb-3">
+                        &#128218;
+                    </div>
+
+                    <h5 class="card-title">
+                        Organise Your Topics
+                    </h5>
+
+                    <p class="card-text text-muted mb-0">
+                        Create topics for everything you're learning
+                        and keep your knowledge organised.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+
+                    <div class="fs-2 text-primary mb-3">
+                        &#128221;
+                    </div>
+
+                    <h5 class="card-title">
+                        Record Your Learning
+                    </h5>
+
+                    <p class="card-text text-muted mb-0">
+                        Write notes, capture important ideas,
+                        and document what you learn.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4">
+
+                    <div class="fs-2 text-primary mb-3">
+                        &#127793;
+                    </div>
+
+                    <h5 class="card-title">
+                        Build Knowledge
+                    </h5>
+
+                    <p class="card-text text-muted mb-0">
+                        Revisit your entries, reflect on your progress,
+                        and develop a habit of continuous learning.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
 {% endblock page_header %}
