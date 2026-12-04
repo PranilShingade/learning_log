@@ -1,0 +1,25 @@
+databases:
+  - name: learning-log-db
+    databaseName: learning_log
+    user: learning_log
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: learning-log
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    preDeployCommand: python manage.py migrate --noinput
+    startCommand: gunicorn ll_project.wsgi:application
+    healthCheckPath: /
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: learning-log.onrender.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: learning-log-db
+          property: connectionString
